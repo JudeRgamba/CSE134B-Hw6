@@ -1,0 +1,179 @@
+---
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description"
+            content="Personal website showcasing Jude Gamba's portfolio">
+        <title>Home Page</title>
+        <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/stylesheet.css">
+        <script is:inline src="/theme.js"></script>
+        <script is:inline src="/components.js" defer></script>
+    </head>
+    <body class="home-page">
+        <header>
+            <h1>Home</h1>
+            <button type="button" class="theme-toggle" hidden>Switch to dark theme</button>
+        </header>
+        <Navbar />
+        <main>
+            <section aria-labelledby="welcome-heading">
+                <h2 id="welcome-heading">Welcome to the coldest place on the internet</h2>
+                <img src="/assets/images/home-page-photo.jpg" alt="Jude outdoors on a hike" loading="lazy" width="600" height="400">
+                <p>
+                    If I had a dollar for how many times I've wanted to give up, I could pay
+                    off the entire US debt lol. But I didn't so heres some interesting stuff I've 
+                    done and kind of enjoyed doing.
+                </p>
+            </section>
+
+            <section aria-labelledby="jude-facts-heading">
+                <h2 id="jude-facts-heading"> Fun facts about Jude</h2>
+
+                <button type="button" id="jude-facts-layout-toggle" aria-controls="jude-facts" aria-pressed="false" hidden>
+                    Enable compact view
+                </button>
+
+                <jude-facts id="jude-facts">
+                    <div class="jude-facts-fallback">
+                        <p>Jude has built more than 10 mechanical keyboards.</p>
+                        <p>Jude has visited 5 countries.</p>
+                        <p>Jude has over 1000 hours played on Rocket League</p>
+                    </div>
+                </jude-facts>
+
+                <noscript>
+                    <p>
+                        Enable Javascript to browse fun facts or load a live  random fact.
+                    </p>
+                </noscript>
+            </section>
+
+            <section aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Featured projects</h2>
+                <ul class="project-stories">
+                    <li>
+                        <a href="/work/#triton-living">
+                            <img
+                                src="/assets/images/projects/triton-living.png"
+                                alt=""
+                                width="80"
+                                height="80">
+                            <span>Triton Living</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/work/#carden">
+                            <img
+                                src="/assets/images/projects/carden.png"
+                                alt=""
+                                width="80"
+                                height="80">
+                            <span>Carden</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="daily-update-heading">
+                <h2 id="daily-update-heading">What's Jude up to right now?</h2>
+
+                <article class="feed-post" aria-labelledby="update-author">
+                    <header class="post-author">
+                        <img
+                            src="/assets/images/about-photo.jpg"
+                            alt=""
+                            width="48"
+                            height="48">
+                        <h3 id="update-author">Jude Gamba | Dilly Dally Enthusiast</h3>
+                    </header>
+
+                    <p>
+                        Currently I am taking three very hard CS courses and somehow
+                        trying to balance web development, operating systems,
+                        and computer graphics.
+                    </p>
+                    <img
+                        class="post-photo"
+                        src="/assets/images/current.jpg"
+                        alt="Person sitting down with black shoes and jean shorts"
+                        loading="lazy" width="600" height="400">
+                </article>
+            </section>
+        </main>
+
+        <aside aria-labelledby="journal-heading">
+            <section class="journal-panel desktop-journal">
+                <h2 id="journal-heading">Featured from my journal</h2>
+
+                <article>
+                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>You don't need to optimize your life</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>My take on why UCSD isn't socially dead</h3>
+                    <p>Coming soon</p>
+                </article>
+            </section>
+            <details class="journal-panel mobile-journal">
+                <summary>Featured from my journal</summary>
+
+                <article>
+                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>You don't need to optimize your life</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>My take on why UCSD isn't socially dead</h3>
+                    <p>Coming soon</p>
+                </article>
+            </details>
+
+            <ul class="social-links" aria-label="Social profiles">
+                <li>
+                    <a class="social-link" href="https://www.linkedin.com/in/jude-raphael-gamba">
+                        <img src="/assets/icons/linkedin.svg" data-dark-src="/assets/icons/linkedin-converted-inverted.png"
+                            alt="" width="24" height="24">
+                        <span>LinkedIn</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-link" href="https://github.com/JudeRgamba">
+                        <img src="/assets/icons/GitHub_Invertocat_Black_Clearspace.svg" data-dark-src="/assets/icons/GitHub_Invertocat_Black_Clearspace-converted-inverted.png"
+                            alt="" width="24" height="24">
+                        <span>GitHub</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <Footer />
+        <a
+            class="floating-resume"
+            href="/assets/jude-gamba-resume.pdf"
+            download
+            aria-label="Download resume">
+            <img
+                src="/assets/icons/download.svg" data-dark-src="/assets/icons/download-converted-inverted.png"
+                alt=""
+                width="24"
+                height="24">
+        </a>
+    </body>
+</html>

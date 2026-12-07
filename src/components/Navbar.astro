@@ -1,0 +1,59 @@
+---
+const platform = "github";
+const username = "withastro";
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrentPage = (href: string) =>
+    currentPath === (href.replace(/\/$/, "") || "/");
+---
+
+<nav aria-label="Main navigation">
+    <h2><span class="first-name">jude</span>.<span class="last-name">gamba</span></h2>
+    <ul>
+        <li>
+            <a href="/" aria-current={isCurrentPage("/") ? "page" : undefined}>
+                <img src="/assets/icons/home.svg" data-dark-src="/assets/icons/home-converted-inverted.png" alt="" width="24" height="24">
+                <span>Home</span>
+            </a>
+        </li>
+        <li>
+            <a href="/about/" aria-current={isCurrentPage("/about/") ? "page" : undefined}>
+                <img src="/assets/icons/user.svg" data-dark-src="/assets/icons/user-converted-inverted.png" alt="" width="24" height="24">
+                <span>About Me</span>
+            </a>
+        </li>
+        <li>
+            <a href="/work/" aria-current={isCurrentPage("/work/") ? "page" : undefined}>
+                <img src="/assets/icons/briefcase.svg" data-dark-src="/assets/icons/briefcase-converted-inverted.png" alt="" width="24" height="24">
+                <span>Work</span>
+            </a>
+        </li>
+        <li>
+            <a href="/connect/" aria-current={isCurrentPage("/connect/") ? "page" : undefined}>
+                <img src="/assets/icons/paper-plane.svg" data-dark-src="/assets/icons/paper-plane-converted-inverted.png" alt="" width="24" height="24">
+                <span>Let's Connect</span>
+            </a>
+        </li>
+        <li class="nav-resume-item">
+            <a href="/assets/jude-gamba-resume.pdf" download class="resume-link">
+                Download Resume
+            </a>
+        </li>
+    </ul>
+</nav>
+<details class="mobile-menu">
+    <summary aria-label="Navigation menu">
+        <span class="hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </summary>
+    <nav aria-label="Mobile navigation">
+        <ul>
+            <li><a href="/" aria-current={isCurrentPage("/") ? "page" : undefined}>Home</a></li>
+            <li><a href="/about/" aria-current={isCurrentPage("/about/") ? "page" : undefined}>About Me</a></li>
+            <li><a href="/work/" aria-current={isCurrentPage("/work/") ? "page" : undefined}>Work</a></li>
+            <li><a href="/connect/" aria-current={isCurrentPage("/connect/") ? "page" : undefined}>Let's Connect</a></li>
+        </ul>
+    </nav>
+    </details>

@@ -1,0 +1,163 @@
+---
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description"
+            content="Personal website showcasing Jude Gamba's portfolio">
+        <title>Let's Connect - Jude Gamba</title>
+        <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/stylesheet.css">
+        <script is:inline src="/theme.js"></script>
+        <script is:inline src="/form.js"></script>
+    </head>
+    <body class="connect-page">
+        <header>
+            <h1>Let's Connect</h1>
+            <button type="button" class="theme-toggle" hidden>Switch to dark theme</button>
+        </header>
+        <Navbar />
+        <main>
+            <section aria-labelledby="message-heading">
+                <form class="message-form validation-form" action="https://httpbin.org/post" method="post">
+                    <h2>Personal Information</h2>
+                    <input type="hidden" value="true" name="possible_bot">
+                    <input type="hidden" name="form-errors" id="form-errors" value="[]">
+                    <label for="fname">First Name: </label>
+                    <input type="text" id="fname" name="fname" autocomplete="given-name" minlength="1" maxlength="100" aria-describedby="fname-help fname-error" required>
+                    <small id="fname-help">Name between 1-100 characters</small>
+                    <label for="lname">Last Name: </label>
+                    <input type="text" id="lname" name="lname" autocomplete="family-name" minlength="1" maxlength="100" aria-describedby="lname-help lname-error"required>
+                    <small id="lname-help">Name between 1-100 characters</small>
+                    <label for="email">Email: </label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-help email-error"required>
+                    <small id="email-help">Enter email such as john@example.com</small>
+                    <label for="user-comment">Comments: </label>
+                    <textarea id="user-comment" name="comment" placeholder="Tell me anything..." rows="6" minlength="10" maxlength="1000" aria-describedby="comment-help comment-error comment-info" required></textarea>
+                    <small id="comment-help">Enter any message between 10 and 1000 characters</small>
+                    <section class="form-feedback form-errors" aria-labelledby="errors-heading" hidden>
+                        <h3 id="errors-heading">Form errors</h3>
+                        <div aria-live="polite" aria-relevant="additions text">
+                            <p id="fname-error"></p>
+                            <p id="lname-error"></p>
+                            <p id="email-error"></p>
+                            <p id="comment-error"></p>
+                        </div>
+                    </section>
+                    <section class="form-feedback form-information" aria-labelledby="information-heading" hidden>
+                        <h3 id="information-heading">Comments information</h3>
+                        <p id="comment-info" role="status"></p>
+                    </section>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+
+            <section aria-labelledby="poll-heading">
+                <h2 id="poll-heading">A very important question</h2>
+
+                <form class="professor-poll">
+                    <fieldset>
+                        <legend>Choose the best professor at UCSD</legend>
+
+                        <label class="poll-option" for="powell">
+                            <input id="powell" type="radio"
+                                name="professor" value="P">
+                            <span>Professor Powell</span>
+                        </label>
+
+                        <label class="poll-option" for="porter">
+                            <input id="porter" type="radio"
+                                name="professor" value="O">
+                            <span>Professor Porter</span>
+                        </label>
+
+                        <label class="poll-option" for="gerald">
+                            <input id="gerald" type="radio"
+                                name="professor" value="S">
+                            <span>Professor Soosai Raj</span>
+                        </label>
+
+                        <label class="poll-option" for="cao">
+                            <input id="cao" type="radio"
+                                name="professor" value="C">
+                            <span>Professor Cao</span>
+                        </label>
+                        <p class="poll-feedback">You know ball</p>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+
+        <aside aria-labelledby="journal-heading">
+            <section class="journal-panel desktop-journal">
+                <h2 id="journal-heading">Featured from my journal</h2>
+
+                <article>
+                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>You don't need to optimize your life</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>My take on why UCSD isn't socially dead</h3>
+                    <p>Coming soon</p>
+                </article>
+            </section>
+            <details class="journal-panel mobile-journal">
+                <summary>Featured from my journal</summary>
+
+                <article>
+                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>You don't need to optimize your life</h3>
+                    <p>Coming soon</p>
+                </article>
+
+                <article>
+                    <h3>My take on why UCSD isn't socially dead</h3>
+                    <p>Coming soon</p>
+                </article>
+            </details>
+
+            <ul class="social-links" aria-label="Social profiles">
+                <li>
+                    <a class="social-link" href="https://www.linkedin.com/in/jude-raphael-gamba">
+                        <img src="/assets/icons/linkedin.svg" data-dark-src="/assets/icons/linkedin-converted-inverted.png"
+                            alt="" width="24" height="24">
+                        <span>LinkedIn</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-link" href="https://github.com/JudeRgamba">
+                        <img src="/assets/icons/GitHub_Invertocat_Black_Clearspace.svg" data-dark-src="/assets/icons/GitHub_Invertocat_Black_Clearspace-converted-inverted.png"
+                            alt="" width="24" height="24">
+                        <span>GitHub</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <Footer />
+        <a
+            class="floating-resume"
+            href="/assets/jude-gamba-resume.pdf"
+            download
+            aria-label="Download resume">
+            <img
+                src="/assets/icons/download.svg" data-dark-src="/assets/icons/download-converted-inverted.png"
+                alt=""
+                width="24"
+                height="24">
+        </a>
+    </body>
+</html>
