@@ -41,14 +41,14 @@ const isCurrentPage = (href: string) =>
     </ul>
 </nav>
 <details class="mobile-menu">
-    <summary aria-label="Navigation menu">
+    <summary aria-label="Navigation menu" aria-controls="mobile-navigation">
         <span class="hamburger" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
         </span>
     </summary>
-    <nav aria-label="Mobile navigation">
+    <nav id="mobile-navigation" aria-label="Mobile navigation">
         <ul>
             <li><a href="/" aria-current={isCurrentPage("/") ? "page" : undefined}>Home</a></li>
             <li><a href="/about/" aria-current={isCurrentPage("/about/") ? "page" : undefined}>About Me</a></li>
@@ -56,4 +56,118 @@ const isCurrentPage = (href: string) =>
             <li><a href="/connect/" aria-current={isCurrentPage("/connect/") ? "page" : undefined}>Let's Connect</a></li>
         </ul>
     </nav>
-    </details>
+</details>
+
+<script>
+    const mobileMenuQuery = window.matchMedia("(width < 75rem)");
+    const mobileMenu = document.querySelector(".mobile-menu");
+    const desktopNavigation = document.querySelector("body > nav");
+    const pageHeader = document.querySelector("body > header");
+    const menuSummary = mobileMenu?.querySelector("summary");
+
+    if (
+        mobileMenu instanceof HTMLDetailsElement &&
+        desktopNavigation instanceof HTMLElement &&
+        pageHeader instanceof HTMLElement &&
+        menuSummary instanceof HTMLElement
+    ) {
+        let lockedScrollY = 0;
+
+        const updateHeaderHeight = () => {
+            pageHeader.style.setProperty(
+                "--mobile-header-height",
+                `${pageHeader.getBoundingClientRect().height}px`
+            );
+        };
+
+        const updateMenuState = () => {
+            const isOpen = mobileMenu.open && mobileMenuQuery.matches;
+            const isLocked = document.body.classList.contains(
+                "mobile-menu-open"
+            );
+
+            if (isOpen && !isLocked) {
+                lockedScrollY = window.scrollY;
+                const contentWidth = document.documentElement.clientWidth;
+                if (window.innerWidth > contentWidth) {
+                    document.documentElement.classList.add(
+                        "mobile-menu-scroll-locked"
+                    );
+                }
+
+                document.body.style.setProperty(
+                    "--mobile-menu-scroll-top",
+                    `-${lockedScrollY}px`
+                );
+                document.body.style.setProperty(
+                    "--mobile-menu-content-width",
+                    `${contentWidth}px`
+                );
+                document.body.style.setProperty(
+                    "--mobile-menu-header-height",
+                    `${pageHeader.getBoundingClientRect().height}px`
+                );
+            } else if (!isOpen && isLocked) {
+                document.body.classList.remove("mobile-menu-open");
+                document.documentElement.classList.remove(
+                    "mobile-menu-scroll-locked"
+                );
+                document.body.style.removeProperty(
+                    "--mobile-menu-scroll-top"
+                );
+                document.body.style.removeProperty(
+                    "--mobile-menu-content-width"
+                );
+                document.body.style.removeProperty(
+                    "--mobile-menu-header-height"
+                );
+                window.scrollTo(0, lockedScrollY);
+            }
+
+            document.body.classList.toggle("mobile-menu-open", isOpen);
+            menuSummary.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        };
+
+        const updateLayout = () => {
+            if (mobileMenuQuery.matches) {
+                pageHeader.append(mobileMenu);
+                document.body.classList.add("mobile-nav-enhanced");
+                updateHeaderHeight();
+            } else {
+                mobileMenu.open = false;
+                desktopNavigation.after(mobileMenu);
+                document.body.classList.remove("mobile-nav-enhanced");
+                pageHeader.style.removeProperty("--mobile-header-height");
+            }
+
+            updateMenuState();
+        };
+
+        mobileMenu.addEventListener("toggle", updateMenuState);
+        mobileMenu.addEventListener("click", event => {
+            if (
+                event.target instanceof Element &&
+                event.target.closest("nav a")
+            ) {
+                mobileMenu.open = false;
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && mobileMenu.open) {
+                mobileMenu.open = false;
+                menuSummary.focus();
+            }
+        });
+
+        mobileMenuQuery.addEventListener("change", updateLayout);
+        if (typeof ResizeObserver === "function") {
+            new ResizeObserver(updateHeaderHeight).observe(pageHeader);
+        }
+
+        updateLayout();
+    }
+</script>

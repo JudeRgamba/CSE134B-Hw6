@@ -25,8 +25,12 @@
         function updateThemeControls() {
             const isDark = root.dataset.theme === "dark";
             button.textContent = isDark
-                ? "Switch to light theme"
-                : "Switch to dark theme";
+                ? "Light Mode"
+                : "Dark Mode";
+            button.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
             icons.forEach(icon => {
                 icon.setAttribute("src", isDark
                     ? icon.dataset.darkSrc
