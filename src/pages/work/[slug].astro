@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+interface Props {
+    project: CollectionEntry<'projects'>;
+}
+
+export async function getStaticPaths() {
+    const projects = await getCollection('projects');
+
+    return projects.map((project: CollectionEntry<'projects'>) => ({
+        params: { slug: project.id },
+        props: { project },
+    }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{project.data.title} | Work</title>
+        <link rel="stylesheet" href="/stylesheet.css">
+        <script is:inline src="/theme.js"></script>
+    </head>
+    <body class="work-page">
+        <header>
+            <h1>{project.data.title}</h1>
+            <button type="button" class="theme-toggle" hidden>
+                Switch to dark theme
+            </button>
+        </header>
+
+        <Navbar />
+
+        <main>
+            <p><a href="/work/">Back to all projects</a></p>
+
+            <article>
+                <p>{project.data.summary}</p>
+
+                {project.data.image && (
+                    <img
+                        src={project.data.image}
+                        alt={`${project.data.title} project preview`}
+                    />
+                )}
+
+                <p>
+                    Technologies: {project.data.technologies.join(', ')}
+                </p>
+                <p><a href={project.data.repo}>View project repository</a></p>
+
+                <Content />
+            </article>
+        </main>
+
+        <Footer />
+    </body>
+</html>
