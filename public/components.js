@@ -66,7 +66,7 @@ class JudeFacts extends HTMLElement {
         );
 
         if (this.layoutToggle) {
-            this.layoutToggle.hidden = false;
+            this.layoutToggle.disabled = false;
             this.layoutToggle.addEventListener("click", () => {
                 this.toggleAttribute("compact");
             });
@@ -77,52 +77,36 @@ class JudeFacts extends HTMLElement {
     }
 
     buildInterface() {
-        const fallback = this.querySelector(".jude-facts-fallback");
-        if (fallback) {
-            fallback.remove();
+        this.panel = this.querySelector(".jude-facts-panel");
+        this.heading = this.querySelector(".jude-facts-title");
+        this.fact = this.querySelector(".jude-facts-fact");
+        this.nextButton = this.querySelector('[data-action="next-fact"]');
+        this.liveButton = this.querySelector('[data-action="live-fact"]');
+        this.status = this.querySelector(".jude-facts-status");
+
+        if (
+            !(this.panel instanceof HTMLElement)
+            || !(this.heading instanceof HTMLHeadingElement)
+            || !(this.fact instanceof HTMLParagraphElement)
+            || !(this.nextButton instanceof HTMLButtonElement)
+            || !(this.liveButton instanceof HTMLButtonElement)
+            || !(this.status instanceof HTMLParagraphElement)
+        ) {
+            throw new Error("Fun facts component markup is incomplete.");
         }
-
-        this.panel = document.createElement("article");
-        this.panel.className = "jude-facts-panel";
-
-        this.heading = document.createElement("h3");
-        this.heading.className = "jude-facts-title";
-        this.heading.textContent = this.facts[this.currentIndex].title;
-        this.panel.appendChild(this.heading);
-
-        this.fact = document.createElement("p");
-        this.fact.className = "jude-facts-fact";
-        this.panel.appendChild(this.fact);
-
-        this.nextButton = document.createElement("button");
-        this.nextButton.type = "button";
-        this.nextButton.className = "jude-facts-button";
-        this.nextButton.textContent = "Next fact";
-        this.panel.appendChild(this.nextButton);
-
-        this.liveButton = document.createElement("button");
-        this.liveButton.type = "button";
-        this.liveButton.className = "jude-facts-button";
-        this.liveButton.textContent = "Load a random fact";
-        this.panel.appendChild(this.liveButton);
-
-        this.status = document.createElement("P");
-        this.status.className = "jude-facts-status";
-        this.status.setAttribute("role", "status");
-        this.status.setAttribute("aria-live", "polite");
-        this.panel.appendChild(this.status);
-
-        this.appendChild(this.panel);
 
         this.nextButton.addEventListener("click", () => {
             this.currentIndex = (this.currentIndex + 1) % this.facts.length;
             this.showLocalFact();
         });
 
+        this.nextButton.disabled = false;
         this.liveButton.addEventListener("click", () => {
             this.loadLiveFact();
         });
+        this.liveButton.disabled = false;
 
+        this.fact.hidden = false;
         this.showLocalFact();
     }
 

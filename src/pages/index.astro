@@ -35,23 +35,46 @@ import Navbar from '../components/Navbar.astro';
             <section aria-labelledby="jude-facts-heading">
                 <h2 id="jude-facts-heading"> Fun facts about Jude</h2>
 
-                <button type="button" id="jude-facts-layout-toggle" aria-controls="jude-facts" aria-pressed="false" hidden>
+                <button
+                    type="button"
+                    id="jude-facts-layout-toggle"
+                    aria-controls="jude-facts"
+                    aria-pressed="false"
+                    disabled>
                     Enable compact view
                 </button>
 
                 <jude-facts id="jude-facts">
-                    <div class="jude-facts-fallback">
-                        <p>Jude has built more than 10 mechanical keyboards.</p>
-                        <p>Jude has visited 5 countries.</p>
-                        <p>Jude has over 1000 hours played on Rocket League</p>
-                    </div>
+                    <article class="jude-facts-panel">
+                        <h3 class="jude-facts-title">Mechanical keyboards</h3>
+                        <div class="jude-facts-fallback">
+                            <p>Jude has built more than 10 mechanical keyboards.</p>
+                            <p>Jude has visited 5 countries.</p>
+                            <p>Jude has over 1000 hours played on Rocket League.</p>
+                        </div>
+                        <p class="jude-facts-fact" hidden></p>
+                        <button
+                            type="button"
+                            class="jude-facts-button"
+                            data-action="next-fact"
+                            disabled>
+                            Next fact
+                        </button>
+                        <button
+                            type="button"
+                            class="jude-facts-button"
+                            data-action="live-fact"
+                            disabled>
+                            Load a random fact
+                        </button>
+                        <p class="jude-facts-status" role="status" aria-live="polite"></p>
+                        <noscript>
+                            <p class="jude-facts-status">
+                                Enable JavaScript to browse facts or load a live random fact.
+                            </p>
+                        </noscript>
+                    </article>
                 </jude-facts>
-
-                <noscript>
-                    <p>
-                        Enable Javascript to browse fun facts or load a live  random fact.
-                    </p>
-                </noscript>
             </section>
 
             <section aria-labelledby="projects-heading">

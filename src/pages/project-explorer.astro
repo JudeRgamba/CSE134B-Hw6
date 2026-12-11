@@ -1,0 +1,162 @@
+---
+import Footer from '../components/Footer.astro';
+import JournalSidebar from '../components/JournalSidebar.astro';
+import Navbar from '../components/Navbar.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) =>
+    a.data.title.localeCompare(b.data.title)
+);
+
+const explorerProjects = projects.map(({ id, data }) => ({
+    id,
+    title: data.title,
+    summary: data.summary,
+    technologies: data.technologies,
+    repo: data.repo,
+    image: data.image ?? null,
+}));
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Explore Jude Gamba's projects by topic or technology.">
+        <title>Project Explorer | Jude Gamba</title>
+        <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/stylesheet.css">
+        <script is:inline src="/theme.js"></script>
+        <script is:inline src="/project-explorer.js" defer></script>
+    </head>
+    <body class="work-page project-explorer-page">
+        <header>
+            <h1>Project Explorer</h1>
+            <button type="button" class="theme-toggle" hidden>Switch to dark theme</button>
+        </header>
+        <Navbar />
+        <main>
+            <p class="project-explorer-back">
+                <a href="/work/">
+                    <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20">
+                        <path
+                            d="M19 12H5m7 7-7-7 7-7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2">
+                        </path>
+                    </svg>
+                    <span>Back to Work</span>
+                </a>
+            </p>
+            <section aria-labelledby="project-explorer-heading">
+                <h2 id="project-explorer-heading">Find a project</h2>
+                <div
+                    id="project-explorer"
+                    data-projects={JSON.stringify(explorerProjects)}>
+                    <noscript>
+                        <p class="project-explorer-notice">
+                            Enable JavaScript to filter projects. You can still open each project page below.
+                        </p>
+                    </noscript>
+
+                    <form id="project-search-form" action="/project-explorer/" method="get">
+                        <label for="project-topic">Topic or technology</label>
+                        <div class="project-search-controls">
+                            <input
+                                type="search"
+                                id="project-topic"
+                                name="topic"
+                                required
+                                placeholder="For example, JavaScript or games"
+                                aria-describedby="project-search-help">
+                            <button type="submit" id="project-search-submit" disabled>
+                                Find projects
+                            </button>
+                        </div>
+                        <p id="project-search-help" class="project-explorer-help">
+                            Search project names, summaries, and technologies.
+                        </p>
+                    </form>
+                    <p
+                        id="project-explorer-status"
+                        class="project-explorer-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+                    <button type="button" id="retry-project-search" hidden>
+                        Retry search
+                    </button>
+
+                    <section
+                        id="project-results-view"
+                        aria-labelledby="project-results-heading"
+                        hidden>
+                        <h3 id="project-results-heading" tabindex="-1"></h3>
+                        <p id="project-results-empty" hidden></p>
+                        <ul id="project-results-list" class="project-explorer-list"></ul>
+                    </section>
+
+                    <section id="project-browse-view" aria-labelledby="project-list-heading">
+                        <h3 id="project-list-heading" class="project-list-heading">All projects</h3>
+                        <ul id="all-projects" class="project-explorer-list">
+                            {projects.map((project) => (
+                                <li>
+                                    <article class="project-explorer-card">
+                                        {project.data.image && (
+                                            <a
+                                                href={`/work/${project.id}/`}
+                                                data-project-detail={project.id}>
+                                                <img
+                                                    src={project.data.image}
+                                                    alt={`${project.data.title} project preview`}
+                                                    width="600"
+                                                    height="400"
+                                                    loading="lazy">
+                                            </a>
+                                        )}
+                                        <div class="project-explorer-card-content">
+                                            <h4>
+                                                <a
+                                                    href={`/work/${project.id}/`}
+                                                    data-project-detail={project.id}>
+                                                    {project.data.title}
+                                                </a>
+                                            </h4>
+                                            <p>{project.data.summary}</p>
+                                            <p>
+                                                <strong>Technologies:</strong>{' '}
+                                                {project.data.technologies.join(', ')}
+                                            </p>
+                                        </div>
+                                    </article>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    <section
+                        id="project-detail-view"
+                        aria-label="Project details"
+                        hidden>
+                        <button type="button" id="project-detail-back">
+                            Back to projects
+                        </button>
+                        <article id="project-detail-content" class="project-explorer-detail"></article>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <JournalSidebar />
+        <Footer />
+    </body>
+</html>

@@ -1,0 +1,61 @@
+---
+import {
+    getGitHubCommitsApiUrl,
+    type ProjectCommit,
+} from '../lib/github-commits';
+
+interface Props {
+    commits: ProjectCommit[];
+    repositoryUrl: string;
+}
+
+const { commits, repositoryUrl } = Astro.props;
+const apiUrl = getGitHubCommitsApiUrl(repositoryUrl);
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+});
+---
+
+<div class="commit-timeline-controls">
+    <button
+        type="button"
+        class="commit-view-toggle"
+        aria-controls="project-commit-timeline"
+        aria-expanded="true"
+        disabled>
+        Show less
+    </button>
+</div>
+<project-commit-timeline
+    id="project-commit-timeline"
+    class="project-commit-history"
+    data-api-url={apiUrl}>
+    <section aria-labelledby="commit-history-heading">
+        <h2 id="commit-history-heading">Recent project updates</h2>
+        <button type="button" class="commit-fetch-button" disabled>
+            Fetch latest commits
+        </button>
+        <p class="commit-status" role="status" aria-live="polite" hidden></p>
+        <noscript>
+            <p class="component-noscript">
+                Enable JavaScript to fetch newer commits.
+            </p>
+        </noscript>
+
+        {commits.length > 0 && (
+            <ol class="commit-timeline">
+                {commits.map(commit => (
+                    <li data-sha={commit.sha}>
+                        <time datetime={commit.date}>
+                            {dateFormatter.format(new Date(commit.date))}
+                        </time>
+                        <a href={commit.url}>{commit.message}</a>
+                    </li>
+                ))}
+            </ol>
+        )}
+    </section>
+</project-commit-timeline>

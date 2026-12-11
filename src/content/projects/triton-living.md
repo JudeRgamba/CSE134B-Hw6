@@ -3,10 +3,10 @@ title: "TritonLiving"
 summary: "An all in one housing platform to find roommates at UCSD."
 technologies:
   - JavaScript
-  - MySQL
+  - MySQL (Next.js)
   - HTML
   - CSS
-repo: "https://github.com/ucsd-cse-genai-programming-sp26/04-student-choice-jude-adrian-a4"
+repo: "https://github.com/JudeRgamba/TritonLiving-Public"
 image: "/assets/images/projects/triton-living.png"
 ---
 

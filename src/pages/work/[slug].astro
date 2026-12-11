@@ -1,23 +1,43 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import JournalSidebar from '../../components/JournalSidebar.astro';
+import ProjectCommitTimeline from '../../components/ProjectCommitTimeline.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import { fetchRecentCommits } from '../../lib/github-commits';
+import type { ProjectCommit } from '../../lib/github-commits';
 
 interface Props {
     project: CollectionEntry<'projects'>;
+    commits: ProjectCommit[];
 }
 
 export async function getStaticPaths() {
     const projects = await getCollection('projects');
 
-    return projects.map((project: CollectionEntry<'projects'>) => ({
-        params: { slug: project.id },
-        props: { project },
-    }));
+    return Promise.all(
+        projects.map(async (project: CollectionEntry<'projects'>) => {
+            let commits: ProjectCommit[] = [];
+
+            try {
+                commits = await fetchRecentCommits(project.data.repo);
+            } catch (error) {
+                console.warn(
+                    `Could not fetch build-time commit history for ${project.id}; the page will use its empty-history fallback.`,
+                    error
+                );
+            }
+
+            return {
+                params: { slug: project.id },
+                props: { project, commits },
+            };
+        })
+    );
 }
 
-const { project } = Astro.props;
+const { project, commits } = Astro.props;
 const { Content } = await render(project);
 ---
 
@@ -28,6 +48,7 @@ const { Content } = await render(project);
         <title>{project.data.title} | Work</title>
         <link rel="stylesheet" href="/stylesheet.css">
         <script is:inline src="/theme.js"></script>
+        <script is:inline src="/project-commit-timeline.js" defer></script>
     </head>
     <body class="work-page">
         <header>
@@ -40,7 +61,26 @@ const { Content } = await render(project);
         <Navbar />
 
         <main>
-            <p><a href="/work/">Back to all projects</a></p>
+            <p>
+                <a href="/work/">
+                    <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20">
+                        <path
+                            d="M19 12H5m7 7-7-7 7-7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2">
+                        </path>
+                    </svg>
+                    <span>Back to all projects</span>
+                </a>
+            </p>
 
             <article>
                 <p>{project.data.summary}</p>
@@ -55,11 +95,21 @@ const { Content } = await render(project);
                 <p>
                     Technologies: {project.data.technologies.join(', ')}
                 </p>
-                <p><a href={project.data.repo}>View project repository</a></p>
 
                 <Content />
+
+                <ProjectCommitTimeline
+                    commits={commits}
+                    repositoryUrl={project.data.repo}
+                />
+
+                <p>
+                    <a href={project.data.repo}>View project repository</a>
+                </p>
             </article>
         </main>
+
+        <JournalSidebar />
 
         <Footer />
     </body>

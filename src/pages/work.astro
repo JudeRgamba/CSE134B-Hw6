@@ -1,5 +1,6 @@
 ---
 import Footer from '../components/Footer.astro';
+import JournalSidebar from '../components/JournalSidebar.astro';
 import Navbar from '../components/Navbar.astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
@@ -7,6 +8,10 @@ import type { CollectionEntry } from 'astro:content';
 const projects = (await getCollection('projects')).sort((a, b) =>
     a.data.title.localeCompare(b.data.title)
 );
+const featuredProjectIds = ['triton-living', 'case-study'];
+const featuredProjects = projects
+    .filter((project) => featuredProjectIds.includes(project.id))
+    .sort((a, b) => featuredProjectIds.indexOf(a.id) - featuredProjectIds.indexOf(b.id));
 ---
 
 <html lang="en">
@@ -108,11 +113,13 @@ const projects = (await getCollection('projects')).sort((a, b) =>
                     </button>
                 </dialog>
             </section>
-            <br>
             <section aria-labelledby="projects-heading">
-                <h2 id="projects-heading">Projects I have built</h2>
+                <h2 id="projects-heading">Featured Projects</h2>
+                <p class="project-explorer-entry">
+                    <a href="/project-explorer/">Explore projects by topic</a>
+                </p>
                 <ul class="work-projects">
-                    {projects.map((project: CollectionEntry<'projects'>) => (
+                    {featuredProjects.map((project: CollectionEntry<'projects'>) => (
                         <li>
                             <project-card id={project.id}>
                                 <a href={`/work/${project.id}/`}>
@@ -148,60 +155,7 @@ const projects = (await getCollection('projects')).sort((a, b) =>
                 </ul>
             </section>
         </main>
-        <aside aria-labelledby="journal-heading">
-            <section class="journal-panel desktop-journal">
-                <h2 id="journal-heading">Featured from my journal</h2>
-
-                <article>
-                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
-                    <p>Coming soon</p>
-                </article>
-
-                <article>
-                    <h3>You don't need to optimize your life</h3>
-                    <p>Coming soon</p>
-                </article>
-
-                <article>
-                    <h3>My take on why UCSD isn't socially dead</h3>
-                    <p>Coming soon</p>
-                </article>
-            </section>
-            <details class="journal-panel mobile-journal">
-                <summary>Featured from my journal</summary>
-
-                <article>
-                    <h3>How the aura farming kid from tiktok helped me find a community</h3>
-                    <p>Coming soon</p>
-                </article>
-
-                <article>
-                    <h3>You don't need to optimize your life</h3>
-                    <p>Coming soon</p>
-                </article>
-
-                <article>
-                    <h3>My take on why UCSD isn't socially dead</h3>
-                    <p>Coming soon</p>
-                </article>
-            </details>
-            <ul class="social-links" aria-label="Social profiles">
-                <li>
-                    <a class="social-link" href="https://www.linkedin.com/in/jude-raphael-gamba">
-                        <img src="/assets/icons/linkedin.svg" data-dark-src="/assets/icons/linkedin-converted-inverted.png"
-                            alt="" width="24" height="24">
-                        <span>LinkedIn</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="social-link" href="https://github.com/JudeRgamba">
-                        <img src="/assets/icons/GitHub_Invertocat_Black_Clearspace.svg" data-dark-src="/assets/icons/GitHub_Invertocat_Black_Clearspace-converted-inverted.png"
-                            alt="" width="24" height="24">
-                        <span>GitHub</span>
-                    </a>
-                </li>
-            </ul>
-        </aside>
+        <JournalSidebar />
         <Footer />
         <script>
             class WorkTimeline extends HTMLElement {
