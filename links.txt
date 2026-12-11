@@ -1,1 +1,4 @@
 https://github.com/JudeRgamba/CSE134B-Hw6
+https://cse134b-capstone.netlify.app/
+https://cse134b-capstone.netlify.app/work/
+https://cse134b-capstone.netlify.app/work/triton-living/

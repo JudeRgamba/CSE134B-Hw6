@@ -13,6 +13,30 @@ Commands:
 - `npm run build`
 - `npm run preview`
 
+Generated Output Folder: dist/
+
+## Rebuild Checks: Parts 1 and 2
+
+**Part 1 — Shared include:** `src/components/Navbar.astro` is included across
+the portfolio pages and the generated project detail pages. After changing it
+and rebuilding, check the deployed [Home](https://cse134b-capstone.netlify.app/),
+[About](https://cse134b-capstone.netlify.app/about/),
+[Work](https://cse134b-capstone.netlify.app/work/),
+[Connect](https://cse134b-capstone.netlify.app/connect/),
+[Experiments](https://cse134b-capstone.netlify.app/experiments/),
+[Project Explorer](https://cse134b-capstone.netlify.app/project-explorer/),
+and [RealTalk project detail](https://cse134b-capstone.netlify.app/work/case-study/)
+pages to confirm the shared change appears consistently.
+
+**Part 2 — Projects collection:** `src/content.config.ts` defines the
+collection and loads Markdown entries from `src/content/projects/`.
+`src/pages/project-explorer.astro` renders the collection index, while
+`src/pages/work/[slug].astro` generates a detail page for each entry. After
+adding an entry and rebuilding, check the deployed [Project Explorer index](https://cse134b-capstone.netlify.app/project-explorer/)
+and the [RealTalk detail page](https://cse134b-capstone.netlify.app/work/case-study/),
+generated from `src/content/projects/case-study.md`. The Work page is a curated
+featured-project selection; the Project Explorer lists the full collection.
+
 ## Portfolio Walkthrough
 
 Question 1:
@@ -66,7 +90,7 @@ validate the function and eliminate any doubt at the cause of a future page erro
 
 ## Extra Credit: Project Explorer SPA
 
-**Deployed SPA URL:** Add the public `/project-explorer/` URL after deployment.
+**Deployed SPA URL:** [Projects-Explorer](https://cse134b-capstone.netlify.app/project-explorer/)
 
 The project explorer is generated from the existing project collection in
 `src/pages/project-explorer.astro`. Its form submit handler is in
